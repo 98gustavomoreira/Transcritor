@@ -7,6 +7,15 @@ Transcreve no próprio computador os áudios que você toca no WhatsApp Web. Nen
 
 ## Instalar
 
+**Jeito fácil:** dê dois cliques em `Instalar Transcritor.bat`. Se não houver Python 3.10+, ele oferece instalar o 3.12 (pelo `winget`). Depois abre uma janela onde você marca:
+
+- **Atalho na área de trabalho** para a janela de transcrever vídeos e áudios;
+- **Extensão do WhatsApp Web**. O Chrome não deixa programas instalarem extensões de fora da loja, então a janela abre a página de extensões e a pasta `extensao` e mostra os dois cliques que faltam (ligar o *Modo do desenvolvedor* e *Carregar sem compactação*). Ao clicar em **Já carreguei**, ela roda o `instalar.ps1` e liga o servidor.
+
+Ela também instala os pacotes (os da placa de vídeo só se houver NVIDIA) e baixa o modelo (~3 GB no total). Pode rodar de novo sem problema; serve para atualizar os pacotes ou instalar o que ficou faltando.
+
+**Jeito manual:**
+
 1. Python 3.10+ e, na pasta do projeto:
    ```
    python -m venv .venv
