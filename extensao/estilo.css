@@ -1,0 +1,22 @@
+.transcritor-caixa {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 2px 63px 6px;
+  padding: 6px 10px;
+  border-left: 3px solid #25d366;
+  border-radius: 6px;
+  background: rgba(37, 211, 102, 0.08);
+  color: var(--primary, inherit);
+  font-size: 13.5px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.transcritor-aguardando {
+  opacity: 0.6;
+  font-style: italic;
+}
+.transcritor-erro {
+  border-left-color: #e5484d;
+  background: rgba(229, 72, 77, 0.08);
+}

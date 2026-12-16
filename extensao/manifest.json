@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Transcritor de áudios",
+  "version": "0.2.0",
+  "description": "Transcreve no seu próprio computador os áudios que você toca no WhatsApp Web.",
+  "permissions": [
+    "storage",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:5123/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Transcritor de áudios"
+  },
+  "background": {
+    "service_worker": "fundo.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "captura.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "pagina.js"
+      ],
+      "css": [
+        "estilo.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

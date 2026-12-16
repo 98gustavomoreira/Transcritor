@@ -1,0 +1,8 @@
+# Ambiente Python
+.venv/
+__pycache__/
+
+# Gerados na máquina
+*.log
+nativo/com.transcritor.audios.json
+*.lnk

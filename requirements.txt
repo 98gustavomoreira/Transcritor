@@ -1,0 +1,6 @@
+faster-whisper==1.2.1
+# faster-whisper 1.2.1 quebra com PyAV 16+ (argumento metadata_errors)
+av<16
+# Só para usar GPU NVIDIA:
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
