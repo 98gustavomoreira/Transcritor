@@ -1,4 +1,4 @@
-"""Transcritor: janela para transcrever vídeos e áudios do computador (.txt e .srt)."""
+"""Transcritor: janela para transcrever vídeos e áudios do computador (.txt, .srt e .md)."""
 import os
 import queue
 import sys
@@ -65,9 +65,11 @@ class App:
         self.idioma.pack(side="left", padx=(4, 16))
         self.gerar_txt = tk.BooleanVar(value=True)
         self.gerar_srt = tk.BooleanVar(value=True)
+        self.gerar_md = tk.BooleanVar(value=True)
         self.refazer = tk.BooleanVar(value=False)
         ttk.Checkbutton(opcoes, text="Texto (.txt)", variable=self.gerar_txt).pack(side="left")
         ttk.Checkbutton(opcoes, text="Legenda (.srt)", variable=self.gerar_srt).pack(side="left", padx=8)
+        ttk.Checkbutton(opcoes, text="Para IA (.md)", variable=self.gerar_md).pack(side="left")
         ttk.Checkbutton(opcoes, text="Refazer os já transcritos", variable=self.refazer).pack(side="left", padx=8)
 
         base = ttk.Frame(self.raiz)
@@ -130,7 +132,7 @@ class App:
         p = self._selecionado()
         if not p:
             return
-        for sufixo in (".txt", ".srt"):
+        for sufixo in ta.FORMATOS:
             if p.with_suffix(sufixo).exists():
                 return os.startfile(p.with_suffix(sufixo))
         messagebox.showinfo("Transcritor", "Este arquivo ainda não foi transcrito.")
@@ -146,9 +148,10 @@ class App:
 
     # ------------------------------------------------------------------ trabalho
     def _iniciar(self):
-        formatos = tuple(s for s, v in ((".txt", self.gerar_txt), (".srt", self.gerar_srt)) if v.get())
+        formatos = tuple(s for s, v in ((".txt", self.gerar_txt), (".srt", self.gerar_srt),
+                                        (".md", self.gerar_md)) if v.get())
         if not formatos:
-            return messagebox.showwarning("Transcritor", "Marque pelo menos .txt ou .srt.")
+            return messagebox.showwarning("Transcritor", "Marque pelo menos um formato.")
         tarefas = [(iid, p) for iid, p in self.itens.items()
                    if self.refazer.get() or not ta.ja_transcrito(p)]
         if not tarefas:

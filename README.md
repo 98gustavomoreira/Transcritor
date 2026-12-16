@@ -34,8 +34,14 @@ As transcrições ficam guardadas só neste navegador (`chrome.storage.local`, �
 
 **Linha de comando:** arraste arquivos ou pastas (`.mp4`, `.mov`, `.mkv`, `.mp3`, `.wav`, `.m4a`…) sobre `transcrever-arquivos.bat`.
 
-Ao lado de cada arquivo ficam um `.txt` (texto corrido) e um `.srt` (legenda com tempos, importável no Premiere).
-Pastas são varridas com subpastas; arquivos que já têm `.txt` ou `.srt` são pulados (na janela, marque "Refazer os já transcritos").
+Ao lado de cada arquivo ficam:
+
+- `.txt`: texto corrido;
+- `.srt`: legenda com tempos, importável no Premiere;
+- `.md`: para mandar a uma IA. Tem um cabeçalho curto (nome, idioma, duração) e o texto em parágrafos, cada um começando pelo horário (`[12:05]`). Gasta mais ou menos o mesmo que o `.txt` e cerca de metade do `.srt`, e a IA consegue apontar o trecho do vídeo.
+
+Na janela dá para escolher quais formatos gerar (os três vêm marcados); a linha de comando gera os três.
+Pastas são varridas com subpastas; arquivos que já têm `.txt`, `.srt` ou `.md` são pulados (na janela, marque "Refazer os já transcritos").
 Usa o mesmo modelo e idioma do servidor (`TRANSCRITOR_MODELO`, `TRANSCRITOR_IDIOMA`), mas carrega a própria cópia: se o servidor estiver com o modelo carregado ao mesmo tempo, são ~2 GB a mais na placa.
 
 ## Servidor ligado e memória da placa
