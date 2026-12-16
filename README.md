@@ -1,74 +1,116 @@
-# Transcritor de áudios
+# Transcritor
 
-Transcreve no próprio computador os áudios que você toca no WhatsApp Web. Nenhum áudio sai da máquina.
+**English** · [Português](README.pt-BR.md)
 
-- `servidor/` — servidor local com [faster-whisper](https://github.com/SYSTRAN/faster-whisper) em `127.0.0.1:5123` (GPU NVIDIA se houver; senão CPU).
-- `extensao/` — extensão para Chrome/Brave/Edge (Manifest V3).
+Transcribes audio and video **on your own computer**, with [Whisper](https://github.com/SYSTRAN/faster-whisper) running on your graphics card. No audio ever leaves your machine.
 
-## Instalar
+- **WhatsApp Web voice messages:** press play and the text shows up below the message.
+- **Video and audio files:** pick files or folders and get `.txt`, `.srt` (subtitles) and `.md` (ready to paste into an AI chat).
 
-**Jeito fácil:** dê dois cliques em `Instalar Transcritor.bat`. Se não houver Python 3.10+, ele oferece instalar o 3.12 (pelo `winget`). Depois abre uma janela onde você marca:
+![How it works](docs/how-it-works.svg)
 
-- **Atalho na área de trabalho** para a janela de transcrever vídeos e áudios;
-- **Extensão do WhatsApp Web**. O Chrome não deixa programas instalarem extensões de fora da loja, então a janela abre a página de extensões e a pasta `extensao` e mostra os dois cliques que faltam (ligar o *Modo do desenvolvedor* e *Carregar sem compactação*). Ao clicar em **Já carreguei**, ela roda o `instalar.ps1` e liga o servidor.
+| Window for video and audio files | Installer |
+|---|---|
+| ![Transcritor window](docs/janela.png) | ![Installer](docs/instalador.png) |
 
-Ela também instala os pacotes (os da placa de vídeo só se houver NVIDIA) e baixa o modelo (~3 GB no total). Pode rodar de novo sem problema; serve para atualizar os pacotes ou instalar o que ficou faltando.
+> The interface is in Portuguese for now. Transcription works in any language Whisper supports (the window has Portuguese, English, Spanish and auto-detect).
 
-**Jeito manual:**
+**Requirements:** Windows 10 or 11. An NVIDIA GPU is recommended (it also runs on the CPU, but much slower). For WhatsApp voice messages: Chrome, Brave or Edge.
 
-1. Python 3.10+ e, na pasta do projeto:
+## What's inside
+
+- `instalador.py` and `Instalar Transcritor.bat`: installer with a window.
+- `servidor/`: local faster-whisper server on `127.0.0.1:5123` (NVIDIA GPU if available, CPU otherwise).
+- `extensao/`: browser extension for Chrome/Brave/Edge (Manifest V3).
+- `arquivos/`: window and command line to transcribe files.
+- `nativo/`: native messaging host that lets the extension start the server.
+
+## Install
+
+**Easy way:** double-click `Instalar Transcritor.bat`. If Python 3.10+ is missing, it offers to install Python 3.12 (via `winget`). Then a window opens where you choose:
+
+- **Desktop shortcut** for the file transcription window;
+- **WhatsApp Web extension.** Chrome does not let programs install extensions from outside its store, so the installer opens the extensions page and the `extensao` folder and shows the two clicks left to do (turn on *Developer mode*, then *Load unpacked*). When you click **Já carreguei** ("Done"), it runs `instalar.ps1` and starts the server.
+
+It also installs the Python packages (the GPU ones only if an NVIDIA card is found) and downloads the model (~3 GB in total). Running it again is safe: it updates packages and finishes whatever was missing.
+
+**Manual way:**
+
+1. With Python 3.10+, in the project folder:
    ```
    python -m venv .venv
    .venv\Scripts\python -m pip install -r requirements.txt
    ```
-   (os pacotes `nvidia-*` só são necessários para usar a GPU).
-2. No navegador, abra `chrome://extensions` (ou `brave://extensions`), ligue o **Modo de desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta `extensao`.
-3. Rode `powershell -ExecutionPolicy Bypass -File instalar.ps1`. Ele:
-   - cria a tarefa **Transcritor de áudios (localhost 5123)** no Agendador, que liga o servidor ao entrar no Windows, sem janela;
-   - registra o host de native messaging `com.transcritor.audios` (`nativo/`), que deixa a extensão ligar o servidor.
+   (the `nvidia-*` packages are only needed for GPU use).
+2. In the browser, open `chrome://extensions` (or `brave://extensions`, `edge://extensions`), turn on **Developer mode**, click **Load unpacked** and choose the `extensao` folder.
+3. Run `powershell -ExecutionPolicy Bypass -File instalar.ps1`. It:
+   - creates a Task Scheduler task that starts the server, without a window, when you log into Windows;
+   - registers the native messaging host `com.transcritor.audios` (`nativo/`), which lets the extension start the server.
 
-   Ele acha sozinho o id da extensão carregada; se não achar, passe `-ExtensaoId <id>`. Rode de novo se mudar a pasta de lugar ou carregar a extensão em outro navegador.
-4. Recarregue a extensão e o WhatsApp Web. Na primeira transcrição o modelo é baixado (~1,6 GB).
+   It finds the loaded extension's id by itself; if it can't, pass `-ExtensaoId <id>`. Run it again if you move the folder or load the extension in another browser.
+4. Reload the extension and WhatsApp Web. The model (~1.6 GB) is downloaded on the first transcription.
 
-Para ver o servidor no console (testes), use `iniciar-servidor.bat`.
+To see the server in a console (for testing), use `iniciar-servidor.bat`.
 
-## Usar
+## WhatsApp Web voice messages
 
-Dê play num áudio. O texto aparece embaixo da mensagem em alguns segundos (pode pausar logo depois do play).
-As transcrições ficam guardadas só neste navegador (`chrome.storage.local`, últimas 500).
+Press play on a voice message. The text appears below it in a few seconds (you can pause right after pressing play).
+Transcriptions are stored only in this browser (`chrome.storage.local`, last 500).
 
-## Transcrever vídeos e áudios do computador
+## Video and audio files
 
-**Janela:** abra o atalho `Transcritor` (roda `arquivos/app.py` com `pythonw`). Adicione arquivos ou pastas, escolha o idioma e os formatos e clique em **Transcrever**. Dá para parar no meio, abrir o texto (duplo clique na linha) e a pasta. Arrastar arquivos sobre o atalho já abre a janela com eles na lista. Erros vão para `arquivos/app-erros.log`.
+**Window:** open the `Transcritor` shortcut (runs `arquivos/app.py` with `pythonw`). Add files or folders, choose the language and formats and click **Transcrever**. You can stop midway, open the text (double-click a row) and open the folder. Dropping files on the shortcut opens the window with them already listed. Errors go to `arquivos/app-erros.log`.
 
-**Linha de comando:** arraste arquivos ou pastas (`.mp4`, `.mov`, `.mkv`, `.mp3`, `.wav`, `.m4a`…) sobre `transcrever-arquivos.bat`.
+**Command line:** drop files or folders (`.mp4`, `.mov`, `.mkv`, `.mp3`, `.wav`, `.m4a`…) onto `transcrever-arquivos.bat`.
 
-Ao lado de cada arquivo ficam:
+Next to each file you get:
 
-- `.txt`: texto corrido;
-- `.srt`: legenda com tempos, importável no Premiere;
-- `.md`: para mandar a uma IA. Tem um cabeçalho curto (nome, idioma, duração) e o texto em parágrafos, cada um começando pelo horário (`[12:05]`). Gasta mais ou menos o mesmo que o `.txt` e cerca de metade do `.srt`, e a IA consegue apontar o trecho do vídeo.
+- `.txt`: plain text;
+- `.srt`: subtitles with timestamps, importable into Premiere and other editors;
+- `.md`: for sending to an AI. A short header (name, language, length) and the text in paragraphs, each starting with its timestamp (`[12:05]`). It costs about the same tokens as the `.txt` and roughly half of the `.srt`, and the AI can point you to the moment in the video.
 
-Na janela dá para escolher quais formatos gerar (os três vêm marcados); a linha de comando gera os três.
-Pastas são varridas com subpastas; arquivos que já têm `.txt`, `.srt` ou `.md` são pulados (na janela, marque "Refazer os já transcritos").
-Usa o mesmo modelo e idioma do servidor (`TRANSCRITOR_MODELO`, `TRANSCRITOR_IDIOMA`), mas carrega a própria cópia: se o servidor estiver com o modelo carregado ao mesmo tempo, são ~2 GB a mais na placa.
+Example `.md`:
 
-## Servidor ligado e memória da placa
+```markdown
+# team-meeting.mp4
+Transcrição automática (en, 01:29). Pode errar nomes, números e termos técnicos. [mm:ss] = início do trecho.
 
-- O servidor liga com o Windows e fica leve: o modelo só carrega no primeiro áudio, num processo separado, e esse processo é encerrado depois de 10 min sem uso. Assim a memória da placa de vídeo (~2 GB) volta inteira para os outros programas. O primeiro áudio depois de uma pausa demora alguns segundos a mais.
-- Se o servidor estiver desligado, a extensão liga sozinho ao tocar um áudio. O menu da extensão (ícone na barra) mostra o estado e tem o botão **Ligar servidor**.
-- Sem console, as mensagens vão para `servidor/servidor.log`.
+[00:00] Good morning, everyone. Today we're going to talk about planning the project for next semester.
 
-## Ajustes (variáveis de ambiente do servidor)
+[00:20] After that, we'll set priorities based on the return each task brings.
+```
 
-| Variável | Padrão | O que faz |
+(The header line is in Portuguese: "Automatic transcription; may get names, numbers and technical terms wrong; [mm:ss] = start of the passage".)
+
+In the window you choose which formats to generate (all three are checked by default); the command line generates all three.
+Folders are scanned with subfolders; files that already have a `.txt`, `.srt` or `.md` next to them are skipped (in the window, check "Refazer os já transcritos" to redo them).
+It uses the same model and language as the server (`TRANSCRITOR_MODELO`, `TRANSCRITOR_IDIOMA`) but loads its own copy: if the server has the model loaded at the same time, that's ~2 GB more on the GPU.
+
+## Server and GPU memory
+
+- The server starts with Windows and stays light: the model only loads on the first voice message, in a separate process, which is closed after 10 minutes without use. That gives the GPU memory (~2 GB) back to other programs. The first message after a pause takes a few extra seconds.
+- If the server is off, the extension starts it when you play a message. The extension menu (toolbar icon) shows its status and has a **Ligar servidor** ("Start server") button.
+- Without a console, messages go to `servidor/servidor.log`.
+
+## Settings (server environment variables)
+
+| Variable | Default | What it does |
 |---|---|---|
-| `TRANSCRITOR_PORTA` | `5123` | Porta (mude também em `extensao/manifest.json`, `extensao/fundo.js`, `extensao/popup.js` e no nome da tarefa em `instalar.ps1` e `nativo/host.py`) |
-| `TRANSCRITOR_MODELO` | `large-v3-turbo` | Modelo do Whisper (`small`, `medium`, `large-v3`…) |
-| `TRANSCRITOR_IDIOMA` | `pt` | Idioma; vazio = detectar sozinho |
-| `TRANSCRITOR_OCIOSO_MIN` | `10` | Minutos sem uso até descarregar o modelo; `0` = nunca |
+| `TRANSCRITOR_PORTA` | `5123` | Port (also change it in `extensao/manifest.json`, `extensao/fundo.js`, `extensao/popup.js` and in the task name in `instalar.ps1` and `nativo/host.py`) |
+| `TRANSCRITOR_MODELO` | `large-v3-turbo` | Whisper model (`small`, `medium`, `large-v3`…) |
+| `TRANSCRITOR_IDIOMA` | `pt` | Language; empty = auto-detect |
+| `TRANSCRITOR_OCIOSO_MIN` | `10` | Idle minutes before unloading the model; `0` = never |
 
-## Como funciona
+## How it works
 
-`captura.js` roda no contexto da página. O WhatsApp pré-carrega os áudios ao abrir a conversa (`URL.createObjectURL`), então ele guarda cada arquivo pela URL e, quando um deles começa a tocar (`HTMLMediaElement.play`), repassa o arquivo para `pagina.js`. Este o liga à última mensagem clicada (`[data-id]`), envia ao servidor pelo `fundo.js` e insere o texto embaixo da mensagem.
-O servidor só aceita pedidos com `Origin` de extensão, para que sites abertos no navegador não o usem.
+`captura.js` runs in the page context. WhatsApp preloads voice messages when you open a chat (`URL.createObjectURL`), so it keeps each file by its URL and, when one starts playing (`HTMLMediaElement.play`), hands the file to `pagina.js`. That script links it to the last clicked message (`[data-id]`), sends it to the server through `fundo.js` and inserts the text below the message.
+The server only accepts requests whose `Origin` is a browser extension, so websites open in your browser can't use it.
+
+## Notes
+
+- Transcription is automatic and can get names, numbers and technical terms wrong. Check it before relying on it.
+- The extension is an independent project, not affiliated with WhatsApp or Meta. It only reads voice messages you play yourself, in your own browser, but WhatsApp's terms don't cover third-party extensions: use it at your own risk.
+
+## License
+
+[MIT](LICENSE).

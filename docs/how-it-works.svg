@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="290" viewBox="0 0 980 290" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<style>.t{font-size:15px;font-weight:700;fill:#0f172a}.b{font-size:14px;font-weight:600;fill:#0f172a}.s{font-size:12px;fill:#334155}.r{font-size:12px;fill:#475569}</style></defs>
+<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<text x="20" y="34" class="t">WhatsApp Web voice messages</text>
+<rect x="20" y="48" width="200" height="64" rx="10" fill="#e0f2fe" stroke="#94a3b8"/>
+<text x="120.0" y="76" class="b" text-anchor="middle">You press play</text>
+<text x="120.0" y="96" class="s" text-anchor="middle">on a voice message</text>
+<path d="M226 80.0 h32" stroke="#475569" stroke-width="2" marker-end="url(#m)"/>
+<rect x="266" y="48" width="200" height="64" rx="10" fill="#e0f2fe" stroke="#94a3b8"/>
+<text x="366.0" y="76" class="b" text-anchor="middle">The extension grabs</text>
+<text x="366.0" y="96" class="s" text-anchor="middle">the audio file</text>
+<path d="M472 80.0 h32" stroke="#475569" stroke-width="2" marker-end="url(#m)"/>
+<rect x="512" y="48" width="200" height="64" rx="10" fill="#e0f2fe" stroke="#94a3b8"/>
+<text x="612.0" y="76" class="b" text-anchor="middle">Local server</text>
+<text x="612.0" y="96" class="s" text-anchor="middle">Whisper on your GPU</text>
+<path d="M718 80.0 h32" stroke="#475569" stroke-width="2" marker-end="url(#m)"/>
+<rect x="758" y="48" width="200" height="64" rx="10" fill="#e0f2fe" stroke="#94a3b8"/>
+<text x="858.0" y="76" class="b" text-anchor="middle">Text shows up</text>
+<text x="858.0" y="96" class="s" text-anchor="middle">below the message</text>
+<text x="20" y="164" class="t">Video and audio files on your computer</text>
+<rect x="20" y="178" width="200" height="64" rx="10" fill="#ecfccb" stroke="#94a3b8"/>
+<text x="120.0" y="206" class="b" text-anchor="middle">Pick files</text>
+<text x="120.0" y="226" class="s" text-anchor="middle">or whole folders</text>
+<path d="M226 210.0 h32" stroke="#475569" stroke-width="2" marker-end="url(#m)"/>
+<rect x="266" y="178" width="200" height="64" rx="10" fill="#ecfccb" stroke="#94a3b8"/>
+<text x="366.0" y="206" class="b" text-anchor="middle">Transcritor window</text>
+<text x="366.0" y="226" class="s" text-anchor="middle">Whisper on your GPU</text>
+<path d="M472 210.0 h32" stroke="#475569" stroke-width="2" marker-end="url(#m)"/>
+<rect x="512" y="178" width="200" height="64" rx="10" fill="#ecfccb" stroke="#94a3b8"/>
+<text x="612.0" y="206" class="b" text-anchor="middle">.txt  .srt  .md</text>
+<text x="612.0" y="226" class="s" text-anchor="middle">next to each file</text>
+<path d="M718 210.0 h32" stroke="#475569" stroke-width="2" marker-end="url(#m)"/>
+<rect x="758" y="178" width="200" height="64" rx="10" fill="#ecfccb" stroke="#94a3b8"/>
+<text x="858.0" y="206" class="b" text-anchor="middle">Use anywhere</text>
+<text x="858.0" y="226" class="s" text-anchor="middle">video editors, AI, reading</text>
+<text x="20" y="276" class="r">Everything runs on your machine: no audio is sent to the internet.</text>
+</svg>
